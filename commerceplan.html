@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c27">
+<meta name="description" content="Plan hosting, domain, scope and client quotes for a growing e-commerce business.">
+<title>CommercePlan — Client planning workspace</title>
+<style>
+:root{color-scheme:light;--bg:#f4f7f5;--paper:#fff;--ink:#172e28;--muted:#53665d;--sub:#648077;--line:#dce6e0;--green:#196b50;--pine:#102d27;--mint:#dff4e9;--light:#edf5f0;--gold-bg:#fbf0d9;--gold:#795114;--red:#9a382e;--radius:15px;--shadow:0 1px 2px #112d2409;--numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.53 "Inter","Segoe UI",system-ui,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea{outline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #23885e}
+button[disabled]{cursor:not-allowed;opacity:.55}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(2rem,3vw,2.72rem);line-height:1.12;letter-spacing:-.045em;font-weight:720}
+h2{font-size:1.22rem;line-height:1.25;letter-spacing:-.02em;font-weight:700}
+h3{font-size:1rem;line-height:1.34;font-weight:690}
+strong{font-weight:700}
+svg{display:block;flex:none}
+.skip{position:fixed;z-index:8;top:10px;left:10px;background:white;padding:9px 14px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.shell{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--pine);color:#c7dad1;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;padding:24px 15px 16px;overflow:auto}
+.logo{display:flex;gap:11px;align-items:center;text-decoration:none;color:#fff;margin:3px 9px 27px;font-weight:715;font-size:1.14rem;letter-spacing:-.026em}
+.logo-mark{display:grid;place-items:center;width:37px;height:37px;background:#b9ebcf;color:#143c30;border-radius:11px}
+.logo small{display:block;color:#a0bbae;font-size:.75rem;font-weight:520;letter-spacing:0;margin-top:1px}
+.switcher{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 24px;border:1px solid #426057;border-radius:10px;background:#1b3b32;color:#f2faf5;padding:9px 10px;text-align:left;cursor:pointer}
+.switcher .initial{width:28px;height:28px;border-radius:6px;background:#315a4a;color:#def4e6;display:grid;place-items:center;font-size:.72rem;font-weight:700;flex:none}
+.switcher .project{font-size:.82rem;line-height:1.25;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.switcher .icon{color:#a3beaf}
+.nav-label{font-size:.72rem;line-height:1.2;letter-spacing:.105em;text-transform:uppercase;color:#a0bbae;margin:0 12px 8px;font-weight:700}
+.nav-group{display:grid;gap:3px;margin-bottom:21px}
+.nav-link{position:relative;display:flex;align-items:center;gap:11px;padding:8px 11px;border-radius:8px;color:#c7dad1;font-weight:550;font-size:.9rem;text-decoration:none;min-height:38px}
+.nav-link:hover,.switcher:hover{background:#234438;color:#fff}
+.nav-link[aria-current]{background:#244d40;color:#e6fff0}
+.nav-link[aria-current]::before{position:absolute;content:"";left:0;background:#99e2b9;border-radius:0 4px 4px 0;width:3px;height:18px}
+.nav-link[aria-current] .icon{color:#a4e8c1}
+.sidebar-foot{border-top:1px solid #37564b;margin-top:auto;padding-top:8px}
+.sidebar-foot p{font-size:.77rem;color:#b7d0c4;margin:8px 11px 1px;display:flex;align-items:center;gap:7px}
+.sidebar-foot p svg{color:#9bdbb8}
+.body{min-width:0}
+.topbar{height:65px;padding:0 clamp(18px,3vw,44px);border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.crumbs,.top-actions{display:flex;align-items:center;gap:9px}
+.crumbs{min-width:0;font-size:.88rem;white-space:nowrap;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.crumbs strong{color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.menu{display:none}
+.main{max-width:1550px;margin:0 auto;padding:29px clamp(18px,3vw,44px) 46px}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:23px}
+.heading p{color:var(--muted);margin-top:7px;max-width:760px}
+.heading-actions,.row-actions,.buttons{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.button,.icon-button,.filter{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:7px 12px;background:white;border:1px solid #cfddd4;border-radius:8px;color:var(--ink);font-weight:650;font-size:.86rem;line-height:1.3;white-space:nowrap;cursor:pointer;text-decoration:none}
+.button:hover,.icon-button:hover,.filter:hover{background:#eef6f1;border-color:#99b7a6}
+.button.primary{background:var(--green);color:white;border-color:var(--green)}
+.button.primary:hover{background:#115c43}
+.button.quiet{background:transparent;border-color:transparent;color:var(--green)}
+.button.quiet:hover{background:var(--light)}
+.icon-button{width:37px;padding:0}
+.text-button{border:0;background:none;padding:0;font:inherit;font-weight:650;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr minmax(300px,38%);position:relative;isolation:isolate;min-height:209px;overflow:hidden;border-radius:17px;background:#143d32;color:#fff;margin-bottom:19px}
+.hero-content{padding:23px 26px;z-index:1;align-self:center}
+.hero h2{font-size:clamp(1.55rem,2.5vw,2.15rem);letter-spacing:-.035em;margin:7px 0}
+.hero p{color:#d4e9df;max-width:620px;margin-bottom:17px;font-size:.93rem}
+.eyebrow{display:flex;gap:8px;align-items:center;color:#bae7cb;font-size:.75rem;font-weight:750;letter-spacing:.115em;text-transform:uppercase}
+.hero .button{background:#bce9cc;color:#123b2e;border-color:#bce9cc}
+.hero .button:hover{background:#d5f3de}
+.hero-art{width:100%;height:100%;min-height:200px;position:absolute;right:0;top:0;width:42%;z-index:-1}
+.hero-caption{position:absolute;bottom:18px;right:20px;color:#caecda;font:650 .71rem/1.25 "Segoe UI",sans-serif;letter-spacing:.035em;background:#153e37;border:1px solid #4c7666;padding:5px 8px;border-radius:6px}
+.grid{display:grid;gap:16px;align-items:start}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:19px;align-items:stretch}
+.metric{min-width:0;padding:14px 15px 13px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.metric-title{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.87rem;font-weight:640}
+.glyph{display:grid;place-items:center;border-radius:7px;background:var(--light);color:var(--green);width:28px;height:28px;flex:none}
+.value{font-size:clamp(1.3rem,2.1vw,1.78rem);line-height:1.13;letter-spacing:-.033em;margin:9px 0 4px;font-weight:730;font-variant-numeric:var(--numeric);overflow-wrap:anywhere}
+.fine,.panel-intro,.meta{color:var(--muted)}
+.fine{font-size:.84rem}
+.meta{font-size:.77rem}
+.panel-intro{margin-top:4px}
+.two{grid-template-columns:minmax(0,1.17fr) minmax(0,.9fr)}
+.equal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);padding:19px;min-width:0}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:13px;margin-bottom:14px}
+.section-gap{margin-top:17px}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:6px;background:#edf3ef;color:#435e53;padding:4px 8px;font-size:.77rem;font-weight:690;line-height:1.3;white-space:nowrap}
+.badge.mint{background:var(--mint);color:#1d644b}
+.badge.gold{background:var(--gold-bg);color:var(--gold)}
+.badge.red{background:#fbece7;color:var(--red)}
+.assumption-list{margin:0 0 13px;padding:0}
+.assumption-line{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-bottom:1px solid #e8eee9;padding:9px 0;font-size:.88rem}
+.assumption-line dt{color:var(--muted)}
+.assumption-line dd{font-weight:650;justify-self:end;text-align:right;margin:0}
+.budget-bar{height:12px;border-radius:9px;overflow:hidden;background:var(--light);display:flex;margin:18px 0 12px}
+.budget-bar span{height:100%;flex:none}
+.legend{list-style:none;margin:0;padding:0}
+.legend li{display:grid;align-items:center;grid-template-columns:10px minmax(0,1fr) auto;gap:9px;font-size:.88rem;padding:7px 0;border-bottom:1px solid #e8eee9}
+.legend li:last-child{border-bottom:0}
+.swatch{width:8px;height:8px;border-radius:3px;background:var(--swatch)}
+.notice{display:flex;gap:9px;align-items:flex-start;background:#ecf6ef;color:#245941;border:1px solid #d5ebdd;border-radius:9px;padding:10px 12px;font-size:.86rem}
+.notice .icon{margin-top:2px}
+.notice.warn{background:#fff6e4;color:#71501b;border-color:#eedbb4}
+.notice.error{background:#fbedea;color:#873b31;border-color:#efd2cc}
+.choice-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.choice-summary div{background:var(--light);border-radius:9px;padding:12px;overflow-wrap:anywhere}
+.choice-summary span{display:block;margin-bottom:3px}
+.filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.filter{min-height:33px;font-size:.84rem;padding:6px 10px}
+.filter[aria-pressed=true]{background:#e2f2e8;border-color:#b1d4be;color:#185d44}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.88rem}
+table th{font-size:.8rem;font-weight:710;color:#4e655a;background:#f2f7f4}
+td,th{padding:11px 10px;border-bottom:1px solid #e4ece7;vertical-align:top}
+.table-wrap th:first-child{border-radius:7px 0 0 0}
+.table-wrap th:last-child{border-radius:0 7px 0 0}
+tr.selected td{background:#f1f9f4}
+tbody tr:last-child td{border-bottom:0}
+td p{margin-top:3px}
+td .badge{margin-top:5px}
+td .row-actions{min-width:82px}
+.money{text-align:right;white-space:nowrap;font-variant-numeric:var(--numeric)}
+.num{font-variant-numeric:var(--numeric)}
+.table-long td{min-width:106px}
+.table-long td:nth-child(3){min-width:200px}
+.table-long td.money{min-width:93px}
+.steps{display:grid;list-style:none;padding:0;margin:0;gap:14px}
+.steps li{display:grid;grid-template-columns:33px 1fr;gap:10px}
+.steps li .glyph{width:33px;height:33px;border-radius:50%}
+.steps p{margin:3px 0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.fields .wide{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:.88rem;font-weight:650}
+.field small{font-weight:450;color:var(--muted);font-size:.79rem}
+input:not([type=file]),select,textarea{width:100%;min-height:39px;border:1px solid #cbdad1;border-radius:8px;background:white;color:var(--ink);padding:8px 9px;font-weight:450}
+select{padding-right:33px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#536c60 50%),linear-gradient(135deg,#536c60 50%,transparent 50%);background-position:calc(100% - 15px) 53%,calc(100% - 10px) 53%;background-size:5px 5px;background-repeat:no-repeat}
+textarea{min-height:91px;resize:vertical}
+.req{display:grid;grid-template-columns:minmax(0,1fr) 103px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #e4ece7}
+.req:last-child{border-bottom:0}
+.req p{margin-top:2px}
+.req select{min-height:34px;padding:5px 24px 5px 8px;font-size:.83rem}
+.stack-card{display:flex;flex-direction:column;gap:11px;align-self:stretch}
+.stack-card.chosen{border-color:#82b89f;box-shadow:0 0 0 1px #d3e9dc}
+.stack-card .row-actions{margin-top:auto}
+.stack-detail{font-size:.88rem;display:grid;gap:7px}
+.stack-detail div strong{display:block;color:var(--green)}
+.cost-input{min-width:94px}
+.in-cell{min-width:155px}
+.milestone-edit{display:grid;grid-template-columns:1fr 100px;gap:8px;margin-bottom:8px}
+.timeline{display:grid;gap:13px}
+.record{border-left:3px solid #a7cdb7;padding:2px 0 2px 12px;overflow-wrap:anywhere}
+.record+.record{border-top:1px solid #e4ece7;padding-top:11px}
+.record p{margin-top:3px}
+.record .badge{margin-left:4px}
+.risk{border-bottom:1px solid #e4ece7;padding:10px 0}
+.risk:first-child{padding-top:0}
+.risk:last-child{border-bottom:0;padding-bottom:0}
+.risk p{margin-top:4px}
+.report{max-width:970px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:clamp(19px,4.6vw,49px);overflow-wrap:anywhere}
+.report header{padding-bottom:21px;border-bottom:2px solid #217154;margin-bottom:18px}
+.report header .eyebrow{color:var(--green);margin-bottom:8px}
+.report h2{margin-bottom:8px}
+.report section{margin-top:22px}
+.report .metrics{margin:12px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.report .metrics .metric{background:#f8fcf9}
+.report ul{padding-left:20px}
+.report li{margin-bottom:5px}
+.preserve{white-space:pre-wrap;overflow-wrap:anywhere}
+.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 21px}
+.source-list article{border-bottom:1px solid var(--line);padding:8px 0}
+.source-list p{margin-top:3px}
+dialog{width:min(94vw,650px);max-height:90dvh;border:1px solid #d7e5db;border-radius:15px;padding:20px;color:var(--ink);box-shadow:0 15px 70px #102d2750}
+dialog::backdrop{background:#102d2790}
+.dialog-foot{margin-top:16px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.project-list{list-style:none;padding:0;margin:8px 0 15px;display:grid;gap:8px}
+.project-list button{width:100%;justify-content:space-between;white-space:normal;text-align:left}
+#toast{position:fixed;bottom:21px;right:20px;background:#143f32;color:white;padding:10px 15px;border-radius:9px;box-shadow:0 3px 18px #071c2040;max-width:min(340px,90vw);z-index:5}
+#toast:empty{display:none}
+@media(max-width:1200px){.shell{grid-template-columns:211px minmax(0,1fr)}.sidebar{padding-inline:12px}.metrics{gap:10px}.value{font-size:1.39rem}.hero-art{width:38%}.hero{grid-template-columns:1fr minmax(260px,35%)}}
+@media(max-width:930px){.shell{grid-template-columns:185px minmax(0,1fr)}.sidebar{padding-inline:9px}.heading{align-items:flex-start}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}.hero-caption{display:none}.hero-art{width:36%;opacity:.55}.hero{grid-template-columns:1fr minmax(100px,23%)}}
+@media(max-width:690px){.shell{display:block}.sidebar{position:fixed;left:0;top:0;z-index:6;width:min(275px,88vw);transform:translateX(-105%);box-shadow:0 0 40px #0e292752;transition:transform .15s;padding-inline:14px;visibility:hidden}.sidebar.open{transform:none;visibility:visible}.menu{display:inline-flex}.topbar{height:58px;padding-inline:12px}.crumbs{gap:6px}.crumbs a,.crumbs>.icon{display:none}.main{padding:21px 13px 32px}.heading{flex-wrap:wrap;margin-bottom:18px}.hero{display:block}.hero-content{padding:19px 16px}.hero-art{width:59%;opacity:.25}.panel{padding:14px}.panel-head{flex-wrap:wrap}.equal,.source-list{grid-template-columns:1fr}.choice-summary{grid-template-columns:1fr 1fr}.report .metrics{grid-template-columns:1fr}.top-actions .button{padding-inline:8px}.hide-small{display:none}.logo{margin-bottom:18px}}
+@media(max-width:380px){.fields,.choice-summary{grid-template-columns:1fr}.metric{padding-inline:9px}.metric-title{gap:5px}.metric-title .glyph{width:22px;height:22px}.value{font-size:1.18rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+@page{size:A4;margin:13mm}
+@media print{body{background:white;color:#111;font-size:10pt}.sidebar,.topbar,.heading,.skip,#toast,dialog,.no-print{display:none!important}.shell,.body,.main{display:block}.main{padding:0;max-width:none}.report{max-width:none;padding:0;border:0;box-shadow:none;border-radius:0}.report h1{font-size:24pt}.report h2{font-size:14pt}.report .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.report .metric .value{font-size:14pt}.report .metric{padding:6px}.report section{margin-top:13px}.report h2,.report h3{break-after:avoid}.report tr,.report .metric,.report li,.report .choice-summary{break-inside:avoid}.report table{font-size:9pt}.report td,.report th{padding:5px}.report .table-wrap{overflow:visible}.report .notice{padding:6px}.report a{color:#111}}
+
+[hidden]{display:none!important}
+
+</style>
+
+
+
+</head>
+<body>
+<a href="#main" class="skip">Skip to workspace</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Workspace navigation"></aside>
+  <div class="body">
+    <header class="topbar" id="topbar"></header>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="editor"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+<script>
+"use strict";
+
+const SOURCES = [
+  { name: "Bangladesh Internet Exchange", url: "https://bdix.net/about-us/", note: "Explains local peering. Confirm both domestic routing and international reach with the provider." },
+  { name: "get.bd web hosting", url: "https://get.bd/web-hosting", note: "Lists Bangladesh-hosted BDIX shared plans starting at ৳250/month. Compare the actual tier, resource limits and renewal invoice." },
+  { name: "Hostinger pricing guide", url: "https://www.hostinger.com/tutorials/how-much-does-website-hosting-cost/", note: "Shows introductory and renewal pricing separately. Its Cloud Startup example renews at US$25.99/month. Confirm the billing term at checkout." },
+  { name: "DigitalOcean pricing", url: "https://www.digitalocean.com/pricing", note: "Check compute, backup, database, storage and bandwidth separately. The workspace VPS allowance includes headroom beyond entry compute." },
+  { name: "Porkbun .com pricing", url: "https://porkbun.com/products/domains/com", note: ".com advertised from US$11.81. Confirm both registration and renewal in the cart; card conversion may vary." },
+  { name: "BTCL domain rates", url: "https://www.domain.btcl.gov.bd/rate/", note: "Standard non-promotional rates before VAT for eligible names longer than two characters: .com.bd ৳1,100 / ৳1,600 and .bd ৳2,000 / ৳2,500." },
+  { name: "SSLCOMMERZ pricing", url: "https://sslcommerz.com/pricing/", note: "Basic setup ৳25,500. Standard transactions 2.5%; AMEX 3.5%. Confirm merchant eligibility, taxes and contract terms." },
+  { name: "WooCommerce cost guide", url: "https://woocommerce.com/posts/woocommerce-pricing/", note: "Check hosting, paid extensions and payment services separately from the WooCommerce core." },
+  { name: "Odoo pricing", url: "https://www.odoo.com/pricing-plan", note: "Validate seats, hosting, integration and implementation. Confirm which plan permits any required external API." },
+  { name: "Laravel deployment", url: "https://laravel.com/docs/deployment", note: "Confirm PHP requirements, queue processes, privileges and release operations against the proposed environment." },
+  { name: "Shopify pricing", url: "https://www.shopify.com/pricing", note: "Confirm the plan, third-party payment costs and availability of a supported payment provider for Bangladesh before committing." }
+];
+
+const HOSTS = [
+  { id:"bdshared", name:"Bangladesh shared", geo:"Bangladesh-based", type:"Shared", region:"Ask for origin city", first:7200, renew:9000, fit:"Local billing and support for a modest store.", check:"Verify server location, backup restores and domestic routing.", source:"" },
+  { id:"bdixshared", name:"BDIX managed shared", geo:"BDIX", type:"Shared", region:"Dhaka target", first:9600, renew:12000, fit:"Bangladesh-first WooCommerce with a small catalog and light integrations.", check:"Test checkout from several local ISPs, mobile networks and an overseas region. Ask about CPU, PHP workers and cron.", source:SOURCES[1].url },
+  { id:"globalshared", name:"Regional managed shared", geo:"Worldwide", type:"Shared", region:"Singapore target", first:11800, renew:18000, fit:"A simple catalog with mixed local and international audiences.", check:"Confirm regional availability, uncached checkout performance and minimum billing term.", source:SOURCES[2].url },
+  { id:"globalcloud", name:"Regional managed cloud", geo:"Worldwide", type:"Cloud", region:"Singapore target", first:39800, renew:48000, fit:"Campaign spikes, staging, background jobs or more isolation.", check:"Verify worker support, autoscaling rules, backup retention, bandwidth and managed support boundaries.", source:SOURCES[2].url },
+  { id:"bdixvps", name:"BDIX managed VPS", geo:"BDIX", type:"VPS", region:"Dhaka target", first:66000, renew:72000, fit:"Custom runtime or jobs with Bangladesh-focused traffic and an operations owner.", check:"Confirm what is patched, how backups restore and how overseas traffic is routed.", source:"" },
+  { id:"globalvps", name:"Regional VPS", geo:"Worldwide", type:"VPS", region:"Singapore target", first:30000, renew:36000, fit:"A custom application that needs server-level control.", check:"Name an operations owner. Budget separately for migration, database, backup and incident response as needed.", source:SOURCES[3].url }
+];
+
+const DOMAINS = [
+  {id:"com", name:".com", vendor:"Porkbun reference", first:1500, renew:1600, transfer:1500, fit:"Broadly recognisable for a brand with room to expand. BDT planning allowance.", source:SOURCES[4].url},
+  {id:"combd", name:".com.bd", vendor:"BTCL standard", first:1100, renew:1600, transfer:2500, fit:"Local business identity. Check eligibility, ownership and VAT. BTCL ownership change shown in transfer column.", source:SOURCES[5].url},
+  {id:"bd", name:".bd", vendor:"BTCL standard", first:2000, renew:2500, transfer:2500, fit:"Short Bangladesh identity. Check eligibility, ownership and VAT. BTCL ownership change shown in transfer column.", source:SOURCES[5].url}
+];
+
+const STACKS = [
+  {id:"woo", name:"WooCommerce + managed hosting", short:"WooCommerce", badge:"Fastest to launch", frontend:"WordPress storefront and WooCommerce admin", backend:"PHP, MariaDB or MySQL", fit:"For a standard storefront with products, checkout, orders and simple stock.", risk:"Check extension compatibility, backups and update ownership. Validate Bangladesh payment and courier integrations.", growth:"Keep stable SKU and order IDs. Upgrade hosting independently and add ERP through a scoped connector when needed.", source:SOURCES[7].url},
+  {id:"laravel", name:"Laravel + MySQL or PostgreSQL", short:"Laravel", badge:"Custom workflows", frontend:"Blade / Livewire storefront and custom admin", backend:"Laravel, MySQL or PostgreSQL, queues as needed", fit:"For unusual pricing, custom roles, integrations or workflow rules.", risk:"Budget for custom development, maintenance, staging, deployments and automated tests.", growth:"Separate domain modules, run queue workers and move the database to a managed service as demand grows.", source:SOURCES[9].url},
+  {id:"odoo", name:"Odoo ERP + storefront", short:"Odoo", badge:"ERP-led", frontend:"Odoo eCommerce or connected storefront", backend:"Odoo, PostgreSQL and supported connectors", fit:"When purchasing, inventory, warehouse or finance workflows drive the project.", risk:"Validate licence seats, API availability, accounting suitability and implementation costs.", growth:"Pilot one warehouse and one integration before making ERP the system of record.", source:SOURCES[8].url},
+  {id:"shopify", name:"Shopify + selected apps", short:"Shopify", badge:"Hosted SaaS", frontend:"Shopify storefront and administration", backend:"Vendor-managed platform and approved apps", fit:"When a hosted service and standard workflows fit the business.", risk:"Validate payment providers for Bangladesh, third-party transaction fees, apps and data portability.", growth:"Add ERP or fulfilment integrations when operations justify them. Record the SaaS subscription in the budget.", source:SOURCES[10].url}
+];
+
+const REQUIREMENTS = [
+  ["catalog","Commerce","Product catalog & variants","Products, photos, prices, categories and SKU identifiers.","Launch"],
+  ["checkout","Commerce","Cart, checkout & payments","Guest checkout, cash on delivery and one approved local gateway.","Launch"],
+  ["orders","Commerce","Orders, returns & refunds","Order status, customer notices and a clear refund workflow.","Launch"],
+  ["delivery","Commerce","Delivery & courier","Delivery zones, rates and manual fulfilment; add courier sync if needed.","Launch"],
+  ["inventory","Operations / ERP","Inventory & stock alerts","Track stock by SKU in one warehouse and set reorder alerts.","Launch"],
+  ["staff","Operations / ERP","Staff roles & reporting","Separate access for shop staff and admins; basic sales exports.","Launch"],
+  ["purchase","Operations / ERP","Purchasing & supplier records","Purchase orders, receiving and supplier history.","Later"],
+  ["warehouses","Operations / ERP","Multi-warehouse & stock sync","Stock transfers and one system of record across locations.","Later"],
+  ["finance","Operations / ERP","Accounting / ERP sync","Map invoices, refunds and payment settlement before integration.","Later"],
+  ["ops","Operations / ERP","Backups, monitoring & handover","Test a restore, enable admin MFA and assign an owner for updates.","Launch"]
+].map(([id,group,name,detail,phase])=>({id,group,name,detail,phase}));
+
+const RISKS = [
+  {label:"Checkout or payment callback failure", severity:"High", response:"Test a successful payment, duplicate notification, failure, refund and settlement before launch."},
+  {label:"Slow pages during campaigns", severity:"Medium", response:"Load-test uncached checkout and monitor errors, queue delay and CPU or memory pressure."},
+  {label:"Renewal or foreign exchange change", severity:"Medium", response:"Confirm renewal and billing term in writing. Use client-owned accounts and set reminders."},
+  {label:"ERP scope grows after launch", severity:"Medium", response:"Document source of truth, data ownership and acceptance checks before quoting integrations."}
+];
+
+const UPGRADE = [
+  {name:"Launch on managed shared", note:"Use for a light storefront with standard extensions and simple stock. Verify backups, manual restore, staging and PHP or cron limits.", trigger:"Review when peak checkout slows or resource throttling persists."},
+  {name:"Move to managed cloud", note:"Choose a plan that supports staging, background jobs and extra capacity. Rehearse migration and compare real checkout performance.", trigger:"Review when campaign peaks, slow queues or repeated limits affect orders."},
+  {name:"Use a managed VPS or separate services", note:"Choose this when a custom runtime, private networking or integration control requires it. Name the operations owner and budget for backups and response.", trigger:"Review when cloud limits block needed jobs or server control."}
+];
+
+const makeId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+const clone = data => JSON.parse(JSON.stringify(data));
+function createPlan(name = "E-commerce launch plan") {
+  return {
+    id:makeId(), name, client:"", audience:"Bangladesh-first", traffic:5000, orders:150, skus:250, warehouses:1, budget:220000,
+    runtime:"Standard store", ops:"Provider-managed", assumptions:"One storefront and one warehouse at launch. Prices are planning allowances in BDT. Confirm vendor terms before approval.",
+    host:"bdixshared", domain:"com", domainName:"", stack:"woo", hosts:clone(HOSTS), domains:clone(DOMAINS), requirements:clone(REQUIREMENTS),
+    expenses:[
+      {id:"build",name:"Storefront & admin development",kind:"Services",first:120000,renew:0},
+      {id:"qa",name:"Testing, training & handover",kind:"Services",first:15000,renew:0},
+      {id:"gateway",name:"Payment gateway setup",kind:"One-time",first:25500,renew:0},
+      {id:"backup",name:"Backups & monitoring",kind:"Annual",first:3600,renew:3600},
+      {id:"maint",name:"Maintenance & support",kind:"Annual",first:12000,renew:12000},
+      {id:"plugin",name:"Extensions & licences",kind:"Annual",first:4800,renew:4800}
+    ],
+    feeRate:2.5, onlineSales:0, tax:0, quoteRef:"CP-001", validUntil:"",
+    terms:"The client approves the launch scope before development. New integrations or features are quoted as change requests. Hosting, domain and vendor services should be registered in the client’s name.",
+    milestones:[{name:"Project kickoff",percent:40},{name:"Staging approval",percent:35},{name:"Launch & handover",percent:25}],
+    decisionReason:"A managed BDIX shared plan keeps the initial storefront straightforward while serving a Bangladesh-first audience. WooCommerce covers the first release. Confirm checkout performance and expand to managed cloud when resource limits begin to affect orders.",
+    reviewTrigger:"Review after the first major campaign or after repeated slow checkout, throttling or delayed background jobs.",
+    risks:clone(RISKS), records:[]
+  };
+}
+
+
+"use strict";
+
+function overviewPage(p) {
+  const t=totals(p), advice=recommendation(p);
+  const parts=[
+    ["Development & handover",t.service,"#307b62"],
+    ["Hosting & domain",t.infra,"#85c4a4"],
+    ["Tools & support",t.operations,"#bbdecb"],
+    ["Other setup & tax",t.extras+t.tax,"#dca95c"]
+  ];
+  const assumptions=[
+    ["Primary audience",p.audience],
+    ["Monthly visits",number(p.traffic)],
+    ["Monthly orders",number(p.orders)],
+    ["Products / SKUs",number(p.skus)],
+    ["Year-one budget",p.budget?money(p.budget):"Open"],
+  ];
+  return pageHead(p.name,"Compare options, plan the launch and prepare a client estimate.",`${badge(reportState(p),p.records.length&&p.records[0].key===fingerprint(p)?"mint":"gold")}${link("scope","Edit assumptions","button","edit")}`)+`
+  <section class="hero"><div class="hero-content"><div class="eyebrow">${icon("stack",15)} Current launch setup</div><h2>${esc(host(p).name)}</h2>
+  <p>${esc(stack(p).short)} · ${esc(domain(p).name)} domain · ${esc(host(p).region)}. ${esc(host(p).fit)}</p>
+  ${link("server","Compare hosting options","button","server")}</div><canvas class="hero-art" id="hero-art" aria-hidden="true"></canvas><span class="hero-caption" aria-hidden="true">${esc(host(p).geo)} · ${esc(host(p).type)}</span></section>
+  <section class="grid metrics" aria-label="Cost and launch summary">
+    ${metric("Year-one estimate",money(t.first),"Setup + first-year running costs","coin")}
+    ${metric("One-time setup",money(t.upfront),"Services and setup fees","bag")}
+    ${metric("Annual renewal",money(t.renewal),"Estimated from year two","repeat")}
+    ${metric("Launch scope",number(p.requirements.filter(x=>x.phase==="Launch").length)+" items",number(p.requirements.filter(x=>x.phase==="Later").length)+" planned for later","scope")}
+  </section>
+  <div class="grid two"><section class="panel">${panelHead("Project assumptions","Inputs that shape the launch recommendation.",link("scope","Edit","button quiet","edit"))}
+    <dl class="assumption-list">${assumptions.map(([k,v])=>`<div class="assumption-line"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+    ${info(`<strong>Suggested tier</strong> · ${esc(advice.type)} / ${esc(advice.geo)}`)}
+  </section><section class="panel">${panelHead("First-year cost breakdown","Fixed estimate in Bangladeshi taka.",link("costs","View costs","button quiet"))}
+    <div class="budget-bar" aria-hidden="true">${parts.map(([,amount,color])=>`<span style="width:${t.first?amount/t.first*100:0}%;background:${color}"></span>`).join("")}</div>
+    <ul class="legend">${parts.map(([label,amount,color])=>`<li><span class="swatch" style="--swatch:${color}"></span><span>${label}</span><strong class="money">${money(amount)}</strong></li>`).join("")}</ul>
+    <div class="section-gap">${budgetMessage(p,t)}</div>
+  </section></div>
+  <section class="panel section-gap">${panelHead("When to review the plan","Use actual store performance and changes in the business to guide the next move.",link("decisions","Decision log"))}
+    <div class="grid three">${UPGRADE.map(step=>`<div><h3>${step.name}</h3><p class="fine">${step.trigger}</p></div>`).join("")}</div>
+  </section>`;
+}
+function budgetMessage(p,t) {
+  if (!p.budget) return info("Set a year-one budget under Scope & ERP to track headroom.");
+  const difference=bdt(p.budget-t.first);
+  return info(difference>=0?`<strong>${money(difference)}</strong> remaining in the year-one budget.`:`<strong>${money(-difference)}</strong> above the year-one budget.`,difference<0?"warn":"");
+}
+
+function hostingPage(p) {
+  const hints = [
+    ["Bangladesh-based","Local provider, billing and support. Ask where the server is located."],
+    ["BDIX","Domestic peering for participating networks. Test overseas routes and mobile networks."],
+    ["Worldwide","An overseas region can reach several markets. Test from Bangladesh before committing."]
+  ];
+  const options = p.hosts.filter(x=>(filterGeo==="All routes"||filterGeo===x.geo)&&(filterType==="All types"||filterType===x.type));
+  const advice = recommendation(p);
+  return pageHead("Hosting comparison","Compare the network route and server tier, then choose what enters the estimate.",btn("host-edit","Add option","button primary","plus"))+`
+  <section class="panel"><div class="choice-summary">${hints.map(([name,note])=>`<div><h3>${name}</h3><p class="fine">${note}</p></div>`).join("")}</div>
+    <div class="section-gap">${info(`<strong>${esc(advice.type)} · ${esc(advice.geo)}</strong> — ${esc(advice.note)}`)}</div>
+  </section>
+  <section class="panel section-gap">${panelHead("Hosting shortlist","Yearly allowances in BDT. Verify cash due up front, any usage charges and the renewal term.",badge("Selected: "+host(p).name,"mint"))}
+    <div class="filters" role="group" aria-label="Filter by network route">${["All routes","Bangladesh-based","BDIX","Worldwide"].map(geo=>btn("geo",geo,"filter","",geo,`aria-pressed="${geo===filterGeo}"`)).join("")}</div>
+    <div class="filters" role="group" aria-label="Filter by hosting tier">${["All types","Shared","Cloud","VPS","Hosted platform"].map(type=>btn("type",type,"filter","",type,`aria-pressed="${type===filterType}"`)).join("")}</div>
+    <div class="table-wrap"><table class="table-long"><thead><tr><th>Plan</th><th>Route / region</th><th>Fit and checks</th><th class="money">Year 1</th><th class="money">Renewal</th><th>Actions</th></tr></thead>
+    <tbody>${options.length?options.map(x=>`<tr class="${x.id===p.host?"selected":""}"><td><strong>${esc(x.name)}</strong><br>${badge(x.type)}</td><td>${esc(x.geo)}<p class="fine">${esc(x.region)}</p></td><td>${esc(x.fit)}<p class="fine">${esc(x.check)}</p><p class="fine">${sourceLink(x.source)}</p></td><td class="money">${money(x.first)}</td><td class="money">${money(x.renew)}</td><td><div class="row-actions">${x.id===p.host?badge("Selected","mint"):btn("host-use","Select","button","",x.id)}${btn("host-edit","Edit","button quiet","",x.id)}</div></td></tr>`).join(""):`<tr><td colspan="6">No options match these filters.</td></tr>`}</tbody></table></div>
+  </section>
+  <section class="panel section-gap">${panelHead("Upgrade path","Traffic and catalogue figures are planning signals. Test the actual site before changing tiers.")}
+    <ol class="steps">${UPGRADE.map(step=>`<li><span class="glyph">${icon("arrowUp",16)}</span><div><h3>${step.name}</h3><p class="fine">${step.note}</p><p class="fine"><strong>When to review</strong> · ${step.trigger}</p></div></li>`).join("")}</ol>
+  </section>`;
+}
+
+function domainsPage(p) {
+  return pageHead("Domain selection","Compare registration, renewal and transfer or ownership costs.",btn("domain-edit","Add domain option","button primary","plus"))+`
+  <section class="panel">${panelHead("Domain shortlist","Prices are per year, with transfer or ownership change shown separately.",badge("Selected: "+domain(p).name,"mint"))}
+    <div class="table-wrap"><table class="table-long"><thead><tr><th>Extension</th><th>Registrar</th><th>Use and checks</th><th class="money">Year 1</th><th class="money">Renewal</th><th class="money">Transfer / owner</th><th>Actions</th></tr></thead><tbody>
+      ${p.domains.map(x=>`<tr class="${x.id===p.domain?"selected":""}"><td><strong>${esc(x.name)}</strong></td><td>${esc(x.vendor)}</td><td>${esc(x.fit)}<p class="fine">${sourceLink(x.source)}</p></td><td class="money">${money(x.first)}</td><td class="money">${money(x.renew)}</td><td class="money">${money(x.transfer)}</td><td><div class="row-actions">${x.id===p.domain?badge("Selected","mint"):btn("domain-use","Select","button","",x.id)}${btn("domain-edit","Edit","button quiet","",x.id)}</div></td></tr>`).join("")}
+    </tbody></table></div>
+  </section><div class="grid equal section-gap">
+    <form class="panel" data-form="domain-name">${panelHead("Preferred domain name","Record a short, easy-to-spell name for the proposal.")}
+      ${field("Full domain name","domainName",p.domainName,{placeholder:"example.com",hint:"Check name and trademark availability before purchase."})}
+      <div class="row-actions section-gap"><button class="button primary" type="submit">Save domain name</button></div>
+    </form><section class="panel">${panelHead("Ownership and renewal")}
+      <ul class="fine"><li>Register in the client’s account and enable two-factor authentication.</li><li>Record the renewal date, VAT and billing term.</li><li>Ask the registrar about eligibility, transfer rules and recovery access.</li><li>Check whether email is included or billed separately.</li></ul>
+    </section>
+  </div>`;
+}
+
+function scopePage(p) {
+  const groups = [...new Set(p.requirements.map(x=>x.group))];
+  return pageHead("Scope & ERP requirements","Set the launch assumptions and decide which features belong in each phase.",btn("requirement-edit","Add requirement","button","plus"))+`
+  <div class="grid two">
+    <form class="panel" data-form="assumptions">${panelHead("Project assumptions","Use ballpark quantities early. Update them after discovery or a traffic review.")}
+      <div class="fields">
+        ${field("Project name","name",p.name,{required:true})}${field("Client / company","client",p.client,{placeholder:"Client name"})}
+        ${field("Audience","audience",p.audience,{options:["Bangladesh-first","Mixed markets","International-first"]})}
+        ${field("Year-one budget (BDT)","budget",p.budget,{type:"number",hint:"Enter 0 if the budget is open."})}
+        ${field("Monthly visits","traffic",p.traffic,{type:"number"})}${field("Monthly orders","orders",p.orders,{type:"number"})}
+        ${field("Products / SKUs","skus",p.skus,{type:"number"})}${field("Warehouses","warehouses",p.warehouses,{type:"number"})}
+        ${field("Server requirements","runtime",p.runtime,{options:["Standard store","Background workers","Server-level control"]})}
+        ${field("Operations ownership","ops",p.ops,{options:["Provider-managed","Named technical owner"]})}
+        ${field("Assumptions and constraints","assumptions",p.assumptions,{type:"textarea",wide:true})}
+      </div><div class="row-actions section-gap"><button type="submit" class="button primary">Save assumptions</button></div>
+    </form>
+    <section class="panel">${panelHead("Feature checklist","Launch features appear in the client report. Later items appear under future scope.")}
+      ${groups.map(group=>`<section class="section-gap"><h3>${esc(group)}</h3>
+        ${p.requirements.filter(x=>x.group===group).map(x=>`<div class="req"><div><button class="text-button" type="button" data-action="requirement-edit" data-id="${esc(x.id)}">${esc(x.name)}</button><p class="fine">${esc(x.detail)}</p></div>
+          <select aria-label="Phase for ${esc(x.name)}" data-phase="${esc(x.id)}">${["Launch","Later","Out"].map(v=>option(v,x.phase)).join("")}</select></div>`).join("")}</section>`).join("")}
+      <div class="section-gap">${info("ERP connects business operations such as purchasing, stock and accounting. Decide which system owns each record before adding a connector.")}</div>
+    </section>
+  </div>`;
+}
+
+function stackPage(p) {
+  return pageHead("Technology stack","Choose an implementation that fits the storefront and the team responsible for running it.",link("scope","Review scope","button"))+`
+  <div class="grid equal">${STACKS.map(x=>`<article class="panel stack-card ${x.id===p.stack?"chosen":""}"><div class="panel-head"><div><h2>${x.name}</h2><p class="fine panel-intro">${x.fit}</p></div>${badge(x.id===p.stack?"Selected":x.badge,x.id===p.stack?"mint":"")}</div>
+    <div class="stack-detail"><div><strong>Storefront and admin</strong>${x.frontend}</div><div><strong>Runtime and data</strong>${x.backend}</div><div><strong>Before committing</strong>${x.risk}</div><div><strong>Growth path</strong>${x.growth}</div></div>
+    <div class="row-actions">${x.id===p.stack?"":btn("stack-use","Select stack","button primary","",x.id)}${sourceLink(x.source,"Vendor reference")}</div>
+  </article>`).join("")}</div><div class="section-gap">${info("Update the development and licence costs after a stack change. Hosting remains independently selectable so you can price the exact configuration.")}</div>`;
+}
+
+
+function costsPage(p) {
+  const t=totals(p), h=host(p), d=domain(p);
+  return pageHead("Cost planner","Estimate the first year, renewal and variable charges in Bangladeshi taka.",btn("cost-edit","Add cost item","button primary","plus"))+`
+    <section class="grid metrics" aria-label="Budget summary">${metric("One-time setup",money(t.upfront),"Development + setup fees","bag")}
+    ${metric("First-year running costs",money(t.annualFirst),"Hosting, domain and other annual items","server")}
+    ${metric("Year-one estimate",money(t.first),"Includes project tax allowance","coin")}
+    ${metric("Annual renewal",money(t.renewal),"Before any renewal tax or usage fees","repeat")}</section>
+    <section class="panel">${panelHead("Cost items","Hosting and domain costs follow the selected entries. Use Edit to revise the remaining allowances.")}
+      <div class="table-wrap"><table><thead><tr><th>Item</th><th>Type</th><th class="money">Year 1</th><th class="money">Annual renewal</th><th>Actions</th></tr></thead><tbody>
+      ${[[h.name,"server",h],[d.name+" domain","globe",d]].map(([name,view,item])=>`<tr><td><strong>${esc(name)}</strong></td><td>Annual</td><td class="money">${money(item.first)}</td><td class="money">${money(item.renew)}</td><td>${link(view,"Change selection","button quiet")}</td></tr>`).join("")}
+      ${p.expenses.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.kind)}</td><td class="money">${money(x.first)}</td><td class="money">${x.kind==="Annual"?money(x.renew):"—"}</td><td><div class="row-actions">${btn("cost-edit","Edit","button quiet","",x.id)}${btn("cost-remove","Remove","button quiet","",x.id)}</div></td></tr>`).join("")}
+      </tbody></table></div><div class="section-gap">${budgetMessage(p,t)}</div>
+    </section><div class="grid equal section-gap">
+      <form class="panel" data-form="fees">${panelHead("Tax and payment assumptions","Model any tax allowance on fixed year-one costs. Gateway fees are modelled separately.")}
+        <div class="fields">${field("Year-one project tax (%)","tax",p.tax,{type:"number",max:100,step:.01})}${field("Gateway fee (%)","feeRate",p.feeRate,{type:"number",max:100,step:.01})}
+        ${field("Successful online sales per month (BDT)","onlineSales",p.onlineSales,{type:"number",wide:true,hint:"Use expected prepaid turnover. Enter 0 if unknown."})}</div>
+        <div class="row-actions section-gap"><button class="button primary" type="submit">Update estimates</button></div>
+      </form><section class="panel">${panelHead("Separate allowances")}<dl class="assumption-list">
+        <div class="assumption-line"><dt>Tax allowance for year one</dt><dd>${money(t.tax)}</dd></div>
+        <div class="assumption-line"><dt>Estimated gateway charges</dt><dd>${p.onlineSales?money(t.variable)+" / month":"Enter online sales"}</dd></div>
+        <div class="assumption-line"><dt>Annual gateway projection</dt><dd>${p.onlineSales?money(bdt(t.variable*12)):"—"}</dd></div>
+        </dl><p class="fine">Usage fees, FX changes, renewal taxes, courier costs and usage-based charges may change the final bill. Confirm provider rates and which tax applies before quoting.</p></section>
+    </div>`;
+}
+function milestoneTable(p) {
+  const list=paymentPlan(p);
+  return list ? `<div class="table-wrap"><table><thead><tr><th>Service milestone</th><th class="money">Share</th><th class="money">Amount</th></tr></thead><tbody>
+    ${list.map(x=>`<tr><td>${esc(x.name)}</td><td class="money">${number(x.percent)}%</td><td class="money">${money(x.amount)}</td></tr>`).join("")}
+  </tbody></table></div>` : info("Set the milestone percentages to a total of 100% before issuing the payment schedule.","warn");
+}
+function quoteSummary(p) {
+  const t=totals(p);
+  const items=[["Professional services",t.service],["Third-party setup and first-year charges",bdt(t.extras+t.annualFirst)],["Year-one tax allowance",t.tax],["Estimated total, year one",t.first],["Estimated annual renewal from year two",t.renewal]];
+  return `<div class="table-wrap"><table><thead><tr><th>Quotation item</th><th class="money">Estimated cost</th></tr></thead><tbody>
+  ${items.map(([name,amount],i)=>`<tr><td>${i===3?`<strong>${name}</strong>`:name}</td><td class="money">${i===3?`<strong>${money(amount)}</strong>`:money(amount)}</td></tr>`).join("")}
+  </tbody></table></div>`;
+}
+function quotePage(p) {
+  return pageHead("Client quotation","Separate your service fee, third-party charges and milestone payments.",link("report","Preview client report","button primary","report"))+`
+    <div class="grid equal">
+    <form class="panel" data-form="quote">${panelHead("Quotation details","Service milestones divide the professional service fee. Vendor and tax allowances appear separately.")}
+      <div class="fields">${field("Quote reference","quoteRef",p.quoteRef,{required:true})}${field("Valid until","validUntil",p.validUntil,{type:"date"})}${field("Terms and exclusions","terms",p.terms,{type:"textarea",wide:true})}</div>
+      <div class="section-gap"><h3>Service milestones</h3><p class="fine panel-intro">Enter three shares that total 100%.</p></div>
+      <div class="section-gap">${p.milestones.map((x,i)=>`<div class="milestone-edit">${field("Milestone "+(i+1),"milestone"+i,x.name,{required:true})}${field("Share (%)","percent"+i,x.percent,{type:"number",max:100,step:.01,required:true})}</div>`).join("")}</div>
+      <p class="notice error" data-form-error hidden></p><div class="row-actions section-gap"><button class="button primary" type="submit">Save quotation</button></div>
+    </form><div class="grid"><section class="panel">${panelHead("Quotation estimate","Estimates in BDT.",link("costs","Edit costs","button quiet"))}${quoteSummary(p)}</section>
+    <section class="panel">${panelHead("Payment schedule","Professional services only.")}${milestoneTable(p)}<p class="fine section-gap">Vendor charges may be due before launch. Confirm who pays vendors directly and when payment is due.</p></section></div>
+    </div>`;
+}
+
+function decisionPage(p) {
+  return pageHead("Recommendation record","Capture the reasons, review triggers and risks behind each decision.",badge(reportState(p),"mint"))+`
+    <div class="grid two">
+      <div class="grid"><form class="panel" data-form="decision">${panelHead("Current recommendation","The record keeps a dated snapshot of the selections and budget.")}
+        <div class="choice-summary"><div><span class="fine">Hosting</span><strong>${esc(host(p).name)}</strong></div><div><span class="fine">Domain</span><strong>${esc(p.domainName||domain(p).name)}</strong></div><div><span class="fine">Stack</span><strong>${esc(stack(p).short)}</strong></div></div>
+        <div class="fields section-gap">${field("Reason for this recommendation","decisionReason",p.decisionReason,{type:"textarea",wide:true,required:true})}${field("When to review or upgrade","reviewTrigger",p.reviewTrigger,{type:"textarea",wide:true,required:true})}</div>
+        <div class="row-actions section-gap"><button class="button primary" type="submit" name="intent" value="record">Record decision</button><button class="button" type="submit" name="intent" value="draft">Save draft notes</button></div>
+      </form>
+      <section class="panel">${panelHead("Decision history",p.records.length?"Latest decisions first.":"Record a decision to start the history.")}
+        <div class="timeline">${p.records.map((x,i)=>`<article class="record"><h3>${esc(dateText(x.timestamp))} ${i===0?badge("Latest","mint"):""}</h3><p class="fine">${esc(x.host)} · ${esc(x.domain)} · ${esc(x.stack)}</p><p class="fine">${money(x.first)} year one · ${money(x.renew)} renewal</p><p class="preserve">${esc(x.reason)}</p><p class="fine preserve">${esc(x.trigger)}</p><button type="button" class="text-button fine" data-action="record-detail" data-id="${i}">View snapshot</button></article>`).join("")}</div>
+      </section></div>
+      <section class="panel">${panelHead("Risk notes","Revise risks after discovery, testing or any scope change.",btn("risk-edit","Add risk","button","plus"))}
+        ${p.risks.map((x,i)=>`<article class="risk"><div class="row-actions"><h3>${esc(x.label)}</h3>${badge(x.severity,x.severity==="High"?"red":x.severity==="Medium"?"gold":"mint")}</div><p class="fine">${esc(x.response)}</p><div class="row-actions">${btn("risk-edit","Edit","button quiet","",String(i))}${btn("risk-remove","Remove","button quiet","",String(i))}</div></article>`).join("")||`<p class="fine">Add a risk to track it here.</p>`}
+      </section>
+    </div>`;
+}
+
+function reportPage(p) {
+  const t=totals(p), h=host(p), d=domain(p), s=stack(p), phase=reportState(p);
+  const reqs = phase => p.requirements.filter(x=>x.phase===phase);
+  const list = items => items.length?`<ul>${items.map(x=>`<li><strong>${esc(x.name)}</strong> · ${esc(x.detail)}</li>`).join("")}</ul>`:`<p class="fine">No items recorded.</p>`;
+  const review = p.records.length&&phase==="Review changes";
+  return pageHead("Client report","A printable proposal using your current selections, scope and estimates.",btn("print","Print / save PDF","button primary","printer"))+`
+    <article class="report">
+      <header><div class="eyebrow">${icon("stack",16)} E-commerce proposal</div><h1>${esc(p.name)}</h1>
+        <p class="panel-intro">${p.client?`Prepared for <strong>${esc(p.client)}</strong> · `:""}Quote ${esc(p.quoteRef)}${p.validUntil?` · Valid until ${esc(dateText(p.validUntil))}`:""}</p>
+        <div class="section-gap">${badge(phase,phase==="Recommendation recorded"?"mint":"gold")}</div></header>
+      <section>${review?info("The scope or costs changed after the last decision. Review the current plan and record the recommendation before sharing.","warn"):""}
+        <h2 class="section-gap">Proposed setup</h2>
+        <div class="choice-summary"><div><span class="fine">Hosting and route</span><strong>${esc(h.name)}</strong><p class="fine">${esc(h.region)}</p></div><div><span class="fine">Domain</span><strong>${esc(p.domainName||d.name)}</strong><p class="fine">${esc(d.vendor)}</p></div><div><span class="fine">Technology</span><strong>${esc(s.short)}</strong><p class="fine">${esc(s.backend)}</p></div></div>
+        <p class="section-gap preserve">${esc(p.decisionReason||h.fit)}</p>
+      </section>
+      <section><h2>Planning assumptions</h2><p>${esc(p.audience)} audience · ${number(p.traffic)} monthly visits · ${number(p.orders)} monthly orders · ${number(p.skus)} SKUs · ${number(p.warehouses)} warehouses.</p>${p.assumptions?`<p class="fine preserve">${esc(p.assumptions)}</p>`:""}</section>
+      <section><h2>Project scope</h2><h3>Launch features</h3>${list(reqs("Launch"))}<h3>Later phases</h3>${list(reqs("Later"))}
+      ${reqs("Out").length?`<h3>Outside scope</h3><p>${reqs("Out").map(x=>esc(x.name)).join(" · ")}</p>`:""}</section>
+      <section><h2>Estimated costs in BDT</h2>
+        <div class="grid metrics">${metric("One-time setup",money(t.upfront),"Services and setup fees","bag")}${metric("Year one",money(t.first),"Setup, year-one running costs and tax","coin")}${metric("Annual renewal",money(t.renewal),"From year two, before renewal taxes","repeat")}</div>
+        ${quoteSummary(p)}
+        <section><h3>Itemised first-year and renewal costs</h3>${itemisedTable(p)}</section>
+        <div class="section-gap">${info(`Transaction-based gateway fees are billed separately. ${p.onlineSales?`Estimated at <strong>${money(t.variable)} per month</strong> on ${money(p.onlineSales)} in online sales. `:""}The gateway rate used here is ${number(p.feeRate)}%. Confirm VAT, renewal prices, foreign-exchange charges and any usage fees before purchase.`)}</div>
+      </section>
+      <section><h2>Service payment schedule</h2>${milestoneTable(p)}<p class="fine section-gap">Third-party bills and tax are separate from these milestone amounts.</p></section>
+      <section><h2>Growth plan and risks</h2><p class="preserve">${esc(p.reviewTrigger||"Review when checkout performance or business requirements change.")}</p>
+        <p class="fine section-gap">${esc(s.growth)}</p>
+        ${p.risks.length?`<ul>${p.risks.map(x=>`<li><strong>${esc(x.label)}</strong> · ${esc(x.response)}</li>`).join("")}</ul>`:""}
+      </section>${p.terms?`<section><h2>Terms and exclusions</h2><p class="preserve">${esc(p.terms)}</p></section>`:""}
+    </article>`;
+}
+function itemisedTable(p) {
+  const h=host(p),d=domain(p);
+  const entries=[{name:h.name,kind:"Annual",first:h.first,renew:h.renew},{name:d.name+" domain",kind:"Annual",first:d.first,renew:d.renew},...p.expenses];
+  return `<div class="table-wrap"><table><thead><tr><th>Item</th><th class="money">Year 1</th><th class="money">Renewal</th></tr></thead>
+    <tbody>${entries.map(x=>`<tr><td>${esc(x.name)}</td><td class="money">${money(x.first)}</td><td class="money">${x.kind==="Annual"?money(x.renew):"—"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function settingsPage() {
+  return pageHead("Sources & backups","Check vendor references and keep a portable copy of your workspace.")+`
+    <section class="panel">${panelHead("Workspace data","Projects are stored in this browser. Export a backup to move them to another device or retain a copy.")}
+      <div class="buttons">${btn("export","Export workspace","button primary","download")}${btn("import","Import workspace","button","")}</div>
+      <p class="fine section-gap">Import adds projects as copies and preserves the projects already in this browser.</p>
+    </section>
+    <section class="panel section-gap">${panelHead("Provider and platform references","Pricing references checked on 7 December 2026, Bangladesh time. Defaults are editable planning estimates.")}
+      <div class="source-list">${SOURCES.map(x=>`<article><h3>${sourceLink(x.url,x.name)}</h3><p class="fine">${esc(x.note)}</p></article>`).join("")}</div>
+    </section>`;
+}
+const VIEWS = {overview:overviewPage,server:hostingPage,globe:domainsPage,scope:scopePage,stack:stackPage,costs:costsPage,quote:quotePage,decisions:decisionPage,report:reportPage,settings:settingsPage};
+
+
+"use strict";
+
+const PATHS = {
+  overview:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z", server:"M4 3h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M4 13h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z M6 7h.01 M6 17h.01 M15 7h3 M15 17h3", globe:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M2 12h20 M12 2c5 5 5 15 0 20-5-5-5-15 0-20z",
+  scope:"M8 6h12 M8 12h12 M8 18h12 M3 6h1 M3 12h1 M3 18h1", stack:"M12 3l9 5-9 5-9-5 9-5z M3 12l9 5 9-5 M3 16l9 5 9-5", costs:"M4 18V6 M4 20h17 M8 16v-3 M12 16V9 M16 16v-5 M20 16V6",
+  quote:"M6 2h9l4 4v16l-3-2-4 2-4-2-3 2V3z M14 2v5h5 M8 11h8 M8 15h8", decisions:"M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z M8.5 11.5l2.4 2.4 4.7-4.8", report:"M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h8",
+  settings:"M4 6h16 M4 12h16 M4 18h16 M8 4v4 M15 10v4 M10 16v4", down:"m6 9 6 6 6-6", chevron:"m9 6 6 6-6 6", plus:"M12 5v14 M5 12h14", edit:"m4 15-1 6 6-1 12-12-5-5L4 15z M13 6l5 5", check:"m5 12 4 4L19 6",
+  clock:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2", flag:"M5 21V4c6-4 8 4 14 0v11c-6 4-8-4-14 0", coin:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M8 8h5a2 2 0 0 1 2 2v2 M8 12h8 M10 12v4h4", repeat:"M18 3l3 3-3 3 M3 11V8a2 2 0 0 1 2-2h16 M6 21l-3-3 3-3 M21 13v3a2 2 0 0 1-2 2H3",
+  bag:"M4 8h16l1 13H3z M8 8V6a4 4 0 0 1 8 0v2", info:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M12 11v6 M12 7h.01", menu:"M3 6h18 M3 12h18 M3 18h18", close:"m6 6 12 12 M18 6 6 18", printer:"M6 9V3h12v6 M6 18H3V9h18v9h-3 M6 14h12v7H6z M17 12h1", download:"M12 3v12 m-4-4 4 4 4-4 M4 17v4h16v-4", lock:"M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3", arrowUp:"M12 20V4 M7 9l5-5 5 5"
+};
+const icon = (name,size=17) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PATHS[name] || PATHS.info}"/></svg>`;
+const esc = value => String(value ?? "").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+const money = value => "৳" + new Intl.NumberFormat("en-BD",{maximumFractionDigits:2}).format(value || 0);
+const number = value => new Intl.NumberFormat("en-BD",{maximumFractionDigits:2}).format(value || 0);
+const bdt = value => Math.round((value + Number.EPSILON)*100)/100;
+const qty = (value,max=1000000000) => Math.min(max,Math.max(0,Number(value)||0));
+const dateText = value => new Date(value.length===10?value+"T12:00:00+06:00":value).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Dhaka"});
+const navGroups = [
+  ["Workspace",[["overview","Overview"],["server","Hosting"],["globe","Domains"],["scope","Scope & ERP"],["stack","Tech stack"]]],
+  ["Commercial",[["costs","Cost planner"],["quote","Client quotation"],["decisions","Decision log"],["report","Client report"]]]
+];
+const navLabels = Object.fromEntries(navGroups.flatMap(([,items])=>items).concat([["settings","Sources & backups"]]));
+const badge = (label,tone="") => `<span class="badge ${tone}">${esc(label)}</span>`;
+const link = (view,label,className="button",symbol="") => `<a href="#${view}" class="${className}">${symbol?icon(symbol):""}${esc(label)}</a>`;
+const btn = (action,label,className="button",symbol="",id="",extra="") => `<button type="button" class="${className}" data-action="${action}" data-id="${esc(id)}" ${extra}>${symbol?icon(symbol):""}${esc(label)}</button>`;
+const info = (html,tone="") => `<div class="notice ${tone}">${icon("info")}<div>${html}</div></div>`;
+const pageHead = (title,desc,actions="") => `<div class="heading"><div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div><div class="heading-actions">${actions}</div></div>`;
+const panelHead = (title,desc="",actions="") => `<div class="panel-head"><div><h2>${esc(title)}</h2>${desc?`<p class="fine panel-intro">${esc(desc)}</p>`:""}</div>${actions}</div>`;
+const metric = (label,value,detail,glyph) => `<article class="metric"><div class="metric-title"><span class="glyph">${icon(glyph,15)}</span>${esc(label)}</div><p class="value">${esc(value)}</p><p class="meta">${esc(detail)}</p></article>`;
+const option = (item,current) => `<option${item===current?" selected":""}>${esc(item)}</option>`;
+function field(label,name,value,opts={}) {
+  const common = `name="${name}" ${opts.required?"required":""} ${opts.auto?"data-auto":""} ${opts.aria?`aria-label="${esc(opts.aria)}"`:""}`;
+  const control = opts.options ? `<select ${common}>${opts.options.map(item=>option(item,value)).join("")}</select>`
+    : opts.type==="textarea" ? `<textarea ${common} maxlength="1600">${esc(value)}</textarea>`
+    : `<input ${common} type="${opts.type||"text"}" value="${esc(value)}" ${opts.type==="number"?`min="0" max="${opts.max??1000000000}" step="${opts.step??1}" inputmode="decimal"`:`maxlength="${opts.maxLength??180}"`} ${opts.placeholder?`placeholder="${esc(opts.placeholder)}"`:""}>`;
+  return `<label class="field ${opts.wide?"wide":""}">${esc(label)}${control}${opts.hint?`<small>${esc(opts.hint)}</small>`:""}</label>`;
+}
+const sourceLink = (url,label="Pricing reference") => {
+  try { if (new URL(url).protocol==="https:") return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`; } catch {}
+  return "";
+};
+
+const STORE_KEY = "commerceplan:workspace:1";
+let saveError = false;
+let db = readDb();
+let currentView = "";
+let filterGeo = "All routes";
+let filterType = "All types";
+let toastTimeout;
+const main = document.getElementById("main");
+const editor = document.getElementById("editor");
+const plan = () => db.projects.find(item=>item.id===db.active) || db.projects[0];
+const host = p => p.hosts.find(item=>item.id===p.host) || p.hosts[0];
+const domain = p => p.domains.find(item=>item.id===p.domain) || p.domains[0];
+const stack = p => STACKS.find(item=>item.id===p.stack) || STACKS[0];
+
+function readDb() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) return validateBackup(JSON.parse(raw));
+  } catch { saveError = true; }
+  const first = createPlan();
+  return {version:1,active:first.id,projects:[first]};
+}
+function validateBackup(value) {
+  if (value?.version!==1 || !Array.isArray(value.projects) || !value.projects.length) throw new Error("Choose a CommercePlan workspace backup.");
+  const ids = new Set();
+  for (const p of value.projects) {
+    const arrays = ["hosts","domains","requirements","expenses","risks","records","milestones"];
+    const text = ["id","name","client","audience","runtime","ops","assumptions","stack","domainName","quoteRef","terms","decisionReason","reviewTrigger","validUntil"];
+    const prices = ["traffic","orders","skus","warehouses","budget","onlineSales","feeRate","tax"];
+    const groups = {hosts:{text:["id","name","geo","type","region","fit","check","source"],num:["first","renew"]},domains:{text:["id","name","vendor","fit","source"],num:["first","renew","transfer"]},requirements:{text:["id","group","name","detail","phase"],num:[]},expenses:{text:["id","name","kind"],num:["first","renew"]},risks:{text:["label","severity","response"],num:[]},records:{text:["timestamp","host","domain","stack","reason","trigger","key"],num:["first","renew"]},milestones:{text:["name"],num:["percent"]}};
+    if (!p || arrays.some(key=>!Array.isArray(p[key])) || text.some(key=>typeof p[key]!=="string") || prices.some(key=>!Number.isFinite(p[key])||p[key]<0) ||
+        Object.entries(groups).some(([key,g])=>p[key].some(row=>!row || g.text.some(k=>typeof row[k]!=="string") || g.num.some(k=>!Number.isFinite(row[k])||row[k]<0))) ||
+        !p.hosts.some(item=>item.id===p.host) || !p.domains.some(item=>item.id===p.domain) || !STACKS.some(item=>item.id===p.stack) || p.milestones.length!==3 || ids.has(p.id)) {
+      throw new Error("The workspace backup is incomplete or invalid.");
+    }
+    ids.add(p.id);
+  }
+  if (!ids.has(value.active)) value.active = value.projects[0].id;
+  return value;
+}
+function status(message) {
+  const output = document.getElementById("toast");
+  output.textContent = message;
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=>{output.textContent="";},3200);
+}
+function save(message="") {
+  try {
+    localStorage.setItem(STORE_KEY,JSON.stringify(db));
+    saveError = false;
+    if (message) status(message);
+  } catch {
+    saveError = true;
+    status("Browser storage is unavailable. Export a backup before closing.");
+  }
+}
+function totals(p) {
+  const selectedHost = host(p), selectedDomain = domain(p);
+  const service = bdt(p.expenses.filter(x=>x.kind==="Services").reduce((sum,x)=>sum+x.first,0));
+  const extras = bdt(p.expenses.filter(x=>x.kind==="One-time").reduce((sum,x)=>sum+x.first,0));
+  const annual = p.expenses.filter(x=>x.kind==="Annual");
+  const operations = bdt(annual.reduce((sum,x)=>sum+x.first,0));
+  const infra = bdt(selectedHost.first+selectedDomain.first);
+  const upfront = bdt(service+extras);
+  const annualFirst = bdt(infra+operations);
+  const base = bdt(upfront+annualFirst);
+  const tax = bdt(base*p.tax/100);
+  const renewal = bdt(selectedHost.renew+selectedDomain.renew+annual.reduce((sum,x)=>sum+x.renew,0));
+  return {service,extras,operations,infra,upfront,annualFirst,base,tax,renewal,first:bdt(base+tax),variable:bdt(p.onlineSales*p.feeRate/100)};
+}
+function paymentPlan(p) {
+  const total = totals(p).service;
+  if (Math.abs(p.milestones.reduce((sum,r)=>sum+r.percent,0)-100)>0.000001) return null;
+  let paid = 0;
+  return p.milestones.map((m,i)=>{
+    const remaining = bdt(total-paid);
+    const amount = i===p.milestones.length-1?remaining:Math.min(remaining,bdt(total*m.percent/100));
+    paid = bdt(paid+amount);
+    return {...m,amount};
+  });
+}
+function recommendation(p) {
+  if (p.stack==="shopify") return {type:"Hosted platform",geo:"Worldwide",note:"Shopify includes storefront hosting. Add a zero-cost hosting comparison row for the included service, then record the actual platform subscription under annual costs."};
+  const worldwide = p.audience!=="Bangladesh-first";
+  const geo = worldwide?"Worldwide":"BDIX";
+  if (p.runtime==="Server-level control") {
+    return p.ops==="Named technical owner"
+      ? {type:"VPS",geo,note:"The required server-level control makes a VPS worth pricing. Confirm patching, backups and incident response with the named owner."}
+      : {type:"VPS",geo,note:"The required server-level control points to a managed VPS. Confirm an operations owner and responsibilities before approval."};
+  }
+  if (p.runtime==="Background workers" || p.audience==="International-first" || p.traffic>=25000 || p.orders>=1000 || p.skus>=2000 || p.warehouses>1 || ["laravel","odoo"].includes(p.stack)) {
+    return {type:"Cloud",geo,note:"The current scope warrants evaluating managed cloud capacity and staging. Check runtime and worker support and test checkout under load."};
+  }
+  return {type:"Shared",geo,note:worldwide?"A managed regional shared plan can suit the initial scope. Test real checkout latency from the target markets.":"A managed BDIX shared plan fits a light Bangladesh-first storefront once checkout routing and limits are verified."};
+}
+function fingerprint(p) {
+  return JSON.stringify([p.name,p.client,p.audience,p.traffic,p.orders,p.skus,p.warehouses,p.budget,p.runtime,p.ops,p.assumptions,host(p),domain(p),p.domainName,p.stack,p.requirements,p.expenses,p.tax,p.feeRate,p.onlineSales,p.quoteRef,p.validUntil,p.milestones,p.terms,p.decisionReason,p.reviewTrigger,p.risks]);
+}
+function reportState(p) {
+  return !p.records.length?"Draft estimate":p.records[0].key===fingerprint(p)?"Recommendation recorded":"Review changes";
+}
+function render() {
+  const p = plan();
+  const raw = location.hash.slice(1);
+  const next = Object.hasOwn(navLabels,raw)?raw:"overview";
+  const sidebar = document.getElementById("sidebar");
+  sidebar.classList.remove("open");
+  sidebar.innerHTML=`<a class="logo" href="#overview"><span class="logo-mark">${icon("stack",23)}</span><span>CommercePlan<small>Client planning workspace</small></span></a>
+    <button class="switcher" type="button" data-action="projects" aria-label="Switch or create a project"><span class="initial">${esc(p.name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join("").toUpperCase()||"CP")}</span><span class="project" title="${esc(p.name)}">${esc(p.name)}</span>${icon("down",15)}</button>
+    ${navGroups.map(([label,items])=>`<nav aria-label="${label}"><p class="nav-label">${label}</p><div class="nav-group">${items.map(n=>navItem(...n,next)).join("")}</div></nav>`).join("")}
+    <nav class="sidebar-foot" aria-label="Workspace tools">${navItem("settings",navLabels.settings,next)}<p>${icon(saveError?"info":"lock",13)}${saveError?"Check browser storage":"Drafts saved on this device"}</p></nav>`;
+  document.getElementById("topbar").innerHTML = `<div class="crumbs">${btn("menu","","icon-button menu","menu","",'aria-label="Open navigation" aria-expanded="false"')}<a href="#overview">Workspace</a>${icon("chevron",13)}<strong>${navLabels[next]}</strong></div>
+    <div class="top-actions">${next==="report"?btn("print","Print / PDF","button primary","printer"):link("report","Client report","button","report")}</div>`;
+  main.innerHTML = VIEWS[next](p);
+  document.title = navLabels[next] + " | CommercePlan";
+  if (currentView!==next) {
+    window.scrollTo(0,0);
+    if(currentView) main.focus({preventScroll:true});
+  }
+  currentView = next;
+  if (next==="overview") drawHero();
+}
+function navItem(name,label,current) {
+  return `<a href="#${name}" class="nav-link" ${name===current?'aria-current="page"':""}>${icon(name)}<span>${esc(label)}</span></a>`;
+}
+
+function drawHero() {
+  const canvas = document.getElementById("hero-art");
+  if (!canvas) return;
+  const {width,height} = canvas.getBoundingClientRect();
+  if (!width||!height) return;
+  const ratio = Math.min(devicePixelRatio||1,2);
+  canvas.width=width*ratio;
+  canvas.height=height*ratio;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.scale(ratio,ratio);
+  const gradient=ctx.createLinearGradient(0,0,width,0);
+  gradient.addColorStop(0,"#1b4e3e00");
+  gradient.addColorStop(.85,"#25604d");
+  gradient.addColorStop(1,"#205343");
+  ctx.fillStyle=gradient;
+  ctx.fillRect(0,0,width,height);
+  for (let x=12;x<width;x+=15) {
+    for (let y=13;y<height;y+=15) {
+      ctx.fillStyle="rgba(181,229,199,"+(0.18*Math.min(x/110,1))+")";
+      ctx.fillRect(x,y,1.4,1.4);
+    }
+  }
+  ctx.translate(width*.54,height*.48);
+  const unit = Math.min(width/365,height/207);
+  ctx.scale(unit,unit);
+  function polygon(points,fill,stroke) {
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}
+    if(stroke){ctx.strokeStyle=stroke;ctx.stroke();}
+  }
+  ctx.setLineDash([4,5]);
+  polygon([[-154,41],[4,-26],[157,43],[4,109]],"#24574445","#82b49a75");
+  ctx.setLineDash([]);
+  for (const segment of [[[-105,22],[-133,9],[-133,-37]],[[98,21],[125,11],[125,-42]],[[-61,63],[-95,79],[-128,65]]]) {
+    ctx.beginPath();
+    segment.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+    ctx.strokeStyle="#98cca587";ctx.stroke();
+    const [x,y]=segment.at(-1);
+    polygon([[x-3,y],[x,y-3],[x+3,y],[x,y+3]],"#9fddba","#b0e4c8");
+  }
+  for(let i=2;i>=0;i--){
+    const y=-51+i*24;
+    polygon([[-84,y],[4,y-38],[94,y],[4,y+40]],i?"#38715c":"#84c5a1","#a4d7bb");
+    polygon([[-84,y],[4,y+40],[4,y+53],[-84,y+13]],i?"#2b634d":"#438569","#83b59a");
+    polygon([[4,y+40],[94,y],[94,y+13],[4,y+53]],i?"#20503e":"#39765c","#83b59a");
+    for(let j=0;j<3;j++) polygon([[56+j*8,y+23-j*3.5],[59+j*8,y+22-j*3.5],[59+j*8,y+25-j*3.5],[56+j*8,y+26-j*3.5]],"#bce9ce","");
+    if(i===0) {
+      polygon([[-39,y],[4,y-18],[48,y],[4,y+19]],"#4c9975","#caead4");
+      polygon([[-18,y],[4,y-9],[26,y],[4,y+10]],"#a9dbbb","#daefe1");
+      polygon([[-7,y],[4,y-5],[15,y],[4,y+5]],"#dff4e7","");
+    }
+  }
+}
+
+
+let modalReturn;
+function complete(message) {
+  save(message);
+  render();
+}
+function modal(title,description,body,form="",id="") {
+  if (!editor.open) modalReturn=document.activeElement;
+  editor.setAttribute("aria-label",title);
+  editor.innerHTML = `<div class="panel-head"><div><h2>${esc(title)}</h2>${description?`<p class="fine panel-intro">${esc(description)}</p>`:""}</div>${btn("close","","icon-button","close","",'aria-label="Close dialog"')}</div>
+  ${form?`<form data-form="${form}" data-id="${esc(id)}"><div class="fields">${body}</div><p class="notice error section-gap" data-form-error hidden></p><div class="dialog-foot">${btn("close","Cancel")}<button class="button primary" type="submit">Save</button></div></form>`:body}`;
+  if (!editor.open) editor.showModal();
+  editor.querySelector("input,textarea,select")?.focus();
+}
+const numeric = (label,key,value) => field(label,key,value,{type:"number",step:.01,required:true});
+function editHost(p,id) {
+  const x=p.hosts.find(row=>row.id===id)||{name:"",geo:"BDIX",type:"Shared",region:"",first:0,renew:0,fit:"",check:"",source:""};
+  modal(id?"Edit hosting option":"Add hosting option","Enter comparable annual amounts. Record key limits and billing terms in the checks field.",`
+    ${field("Plan name","name",x.name,{required:true})}${field("Network route","geo",x.geo,{options:["Bangladesh-based","BDIX","Worldwide"]})}
+    ${field("Hosting tier","type",x.type,{options:["Shared","Cloud","VPS","Hosted platform"]})}${field("Origin region","region",x.region)}
+    ${numeric("First year (BDT)","first",x.first)}${numeric("Annual renewal (BDT)","renew",x.renew)}
+    ${field("Best fit","fit",x.fit,{type:"textarea",wide:true})}${field("Limits and checks","check",x.check,{type:"textarea",wide:true})}
+    ${field("Pricing source URL","source",x.source,{type:"url",wide:true})}`,"host",id);
+}
+function editDomain(p,id) {
+  const x=p.domains.find(row=>row.id===id)||{name:"",vendor:"",first:0,renew:0,transfer:0,fit:"",source:""};
+  modal(id?"Edit domain option":"Add domain option","Use annual registration and renewal costs. Transfers or ownership fees are tracked separately.",`
+    ${field("Extension","name",x.name,{required:true,placeholder:".com"})}${field("Registrar / source","vendor",x.vendor,{required:true})}
+    ${numeric("Registration year (BDT)","first",x.first)}${numeric("Annual renewal (BDT)","renew",x.renew)}
+    ${numeric("Transfer / ownership (BDT)","transfer",x.transfer)}${field("Pricing source URL","source",x.source,{type:"url"})}
+    ${field("Use and checks","fit",x.fit,{type:"textarea",wide:true})}`,"domain",id);
+}
+function editRequirement(p,id) {
+  const x=p.requirements.find(row=>row.id===id)||{name:"",group:"Commerce",phase:"Launch",detail:""};
+  modal(id?"Edit requirement":"Add requirement","Launch and later requirements are listed in the client report.",`
+    ${field("Name","name",x.name,{required:true,wide:true})}${field("Group","group",x.group,{options:["Commerce","Operations / ERP"]})}
+    ${field("Phase","phase",x.phase,{options:["Launch","Later","Out"]})}${field("Description","detail",x.detail,{type:"textarea",wide:true,required:true})}`,"requirement",id);
+}
+function editCost(p,id) {
+  const x=p.expenses.find(row=>row.id===id)||{name:"",kind:"Annual",first:0,renew:0};
+  modal(id?"Edit cost item":"Add cost item","Services are split across quotation milestones. Use One-time for other setup and Annual for recurring charges.",`
+    ${field("Cost item","name",x.name,{required:true})}${field("Type","kind",x.kind,{options:["Services","One-time","Annual"]})}${numeric("First year (BDT)","first",x.first)}${numeric("Annual renewal (BDT)","renew",x.renew)}`,"cost",id);
+  function updateRenewalField() {
+    const form = editor.querySelector("form");
+    form.elements.renew.disabled = form.elements.kind.value!=="Annual";
+  }
+  editor.querySelector("[name=kind]").addEventListener("change",updateRenewalField);
+  updateRenewalField();
+}
+function editRisk(p,id) {
+  const x=id===""?{label:"",severity:"Medium",response:""}:p.risks[Number(id)];
+  modal(id===""?"Add a risk":"Edit risk","Record what may affect delivery, cost or operations and how the team will respond.",`
+    ${field("Risk","label",x.label,{wide:true,required:true})}${field("Severity","severity",x.severity,{options:["Low","Medium","High"]})}${field("Response","response",x.response,{wide:true,required:true,type:"textarea"})}`,"risk",id);
+}
+function projects(p) {
+  modal("Project workspace","Keep separate client plans or duplicate one to test a different scenario.",`
+    <ul class="project-list">${db.projects.map(x=>`<li>${btn("project-use",x.name,"button","",x.id,x.id===p.id?'aria-current="true"':"")}${x.id===p.id?`<span class="meta">Current project</span>`:""}</li>`).join("")}</ul>
+    <div class="buttons">${btn("project-new","New project","button primary","plus")}${btn("project-copy","Duplicate current","button","")}</div>`);
+}
+function inspectRecord(p,id) {
+  const item=p.records[Number(id)];
+  const state=JSON.parse(item.key);
+  const [name,client,audience,visits,orders,skus,warehouses,budget,runtime,ops,assumptions,,chosenDomain,,,requirements,expenses,tax]=state;
+  modal("Decision snapshot",dateText(item.timestamp),`
+    <h3>${esc(name)}${client?" · "+esc(client):""}</h3><p class="fine">${esc(item.host)} · ${esc(item.domain)} · ${esc(item.stack)}</p>
+    <p class="fine">${esc(audience)} · ${number(visits)} monthly visits · ${number(orders)} monthly orders · ${number(skus)} SKUs · ${number(warehouses)} warehouses</p>
+    <p class="fine">${esc(runtime)} · ${esc(ops)} · ${budget?money(budget):"Open budget"} · ${number(tax)}% tax allowance</p>
+    <p class="fine preserve">${esc(assumptions)}</p>
+    <div class="section-gap"><h3>Launch scope</h3><p>${requirements.filter(x=>x.phase==="Launch").map(x=>esc(x.name)).join(" · ")||"No launch requirements recorded."}</p></div>
+    <div class="section-gap"><h3>Cost estimate</h3><p>${money(item.first)} year one · ${money(item.renew)} annual renewal</p><p class="fine">${expenses.length} cost items plus hosting and domain. Domain renewal ${money(chosenDomain.renew)}.</p></div>
+    <div class="section-gap"><h3>Reason and review trigger</h3><p class="preserve">${esc(item.reason)}</p><p class="preserve fine">${esc(item.trigger)}</p></div>`);
+}
+function upsert(items,item) {
+  const index=items.findIndex(x=>x.id===item.id);
+  if(index===-1) items.push(item);
+  else items[index]=item;
+}
+function downloadBackup() {
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="commerceplan-workspace.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status("Workspace backup exported.");
+}
+function go(view) {
+  if (location.hash==="#"+view) render();
+  else location.hash=view;
+}
+const actions = {
+  menu() {
+    const sidebar=document.getElementById("sidebar");
+    const open=sidebar.classList.toggle("open");
+    document.querySelector('[data-action="menu"]').setAttribute("aria-expanded",String(open));
+    if(open) sidebar.querySelector("[aria-current=page]")?.focus();
+  },
+  close() { editor.close(); },
+  projects,
+  "project-new"() { modal("New project","Start with an editable launch template.",field("Project name","name","",{required:true,wide:true}),"project-new"); },
+  "project-copy"(p) { modal("Duplicate project","Copy the current assumptions, selections and costs into a fresh scenario.",field("New project name","name",p.name+" (copy)",{required:true,wide:true}),"project-copy"); },
+  "project-use"(p,id) { db.active=id; filterGeo="All routes"; filterType="All types"; editor.close(); complete("Project opened."); },
+  "host-edit":editHost,
+  "host-use"(p,id) { p.host=id; complete("Hosting selection updated."); },
+  "domain-edit":editDomain,
+  "domain-use"(p,id) { p.domain=id; complete("Domain selection updated."); },
+  "stack-use"(p,id) { p.stack=id; complete("Stack selection updated."); },
+  "requirement-edit":editRequirement,
+  "cost-edit":editCost,
+  "cost-remove"(p,id) { const item=p.expenses.find(x=>x.id===id); if(item) modal("Remove cost item","Remove "+item.name+" from this estimate?","","cost-remove",id); },
+  "risk-edit":editRisk,
+  "risk-remove"(p,id) { modal("Remove risk","Remove "+p.risks[Number(id)].label+" from this plan?","","risk-remove",id); },
+  "record-detail":inspectRecord,
+  geo(p,id) { filterGeo=id; render(); restoreFilter("geo",id); },
+  type(p,id) { filterType=id; render(); restoreFilter("type",id); },
+  print() { if(currentView==="report") window.print(); else go("report"); },
+  export:downloadBackup,
+  import() { document.getElementById("import-file").click(); }
+};
+function restoreFilter(action,id) {
+  main.querySelectorAll("[data-action="+action+"]").forEach(button=>{if(button.dataset.id===id) button.focus({preventScroll:true});});
+}
+document.addEventListener("click",e=>{
+  const button=e.target.closest("[data-action]");
+  if (button) actions[button.dataset.action]?.(plan(),button.dataset.id||"");
+  if (e.target.closest(".sidebar a[href]")) {
+    document.getElementById("sidebar").classList.remove("open");
+    document.querySelector('[data-action="menu"]')?.setAttribute("aria-expanded","false");
+  }
+});
+editor.addEventListener("close",()=>{if(modalReturn?.isConnected)modalReturn.focus({preventScroll:true});});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && document.getElementById("sidebar").classList.contains("open")) {
+    actions.menu();
+    document.querySelector('[data-action="menu"]')?.focus();
+  }
+});
+document.addEventListener("change",e=>{
+  if(e.target.matches("[data-phase]")) {
+    const item=plan().requirements.find(x=>x.id===e.target.dataset.phase);
+    if(item) {item.phase=e.target.value;save("Requirement phase updated.");}
+  }
+});
+document.getElementById("import-file").addEventListener("change",async e=>{
+  const input=e.target;
+  const file=input.files?.[0];
+  if(!file) return;
+  try {
+    if(file.size>4000000) throw new Error("Choose a workspace backup under 4 MB.");
+    const incoming=validateBackup(JSON.parse(await file.text()));
+    const imported=incoming.projects.map(p=>({...p,id:makeId()}));
+    db.projects.push(...imported);
+    db.active=imported[incoming.projects.findIndex(p=>p.id===incoming.active)].id;
+    complete(imported.length===1?"Project imported.":imported.length+" projects imported.");
+  } catch (error) {
+    status(error instanceof SyntaxError?"The file is not valid JSON.":error.message);
+  }
+  input.value="";
+});
+document.addEventListener("submit",e=>{
+  const form=e.target;
+  if(!form.matches("[data-form]")) return;
+  e.preventDefault();
+  const p=plan();
+  const data=new FormData(form);
+  const id=form.dataset.id||"";
+  const value=name=>String(data.get(name)||"").trim();
+  const textFields=(...keys)=>Object.fromEntries(keys.map(key=>[key,value(key)]));
+  const numFields=(...keys)=>Object.fromEntries(keys.map(key=>[key,qty(value(key))]));
+  const error=message=>{
+    const box=form.querySelector("[data-form-error]");
+    if(box){box.textContent=message;box.hidden=false;} else status(message);
+  };
+  for(const input of form.querySelectorAll("[required]")){
+    if(!String(input.value).trim()){error("Complete the required fields.");input.focus();return;}
+  }
+  const slot=id||makeId();
+  let message="Changes saved.";
+  switch(form.dataset.form) {
+    case "assumptions":
+      Object.assign(p,textFields("name","client","audience","runtime","ops","assumptions"),numFields("budget","traffic","orders","skus","warehouses"));
+      message="Project assumptions saved.";
+      break;
+    case "domain-name":
+      p.domainName=value("domainName");
+      message="Preferred domain saved.";
+      break;
+    case "host":
+      upsert(p.hosts,{id:slot,...textFields("name","geo","type","region","fit","check","source"),...numFields("first","renew")});
+      filterGeo="All routes";filterType="All types";
+      message="Hosting option saved.";
+      break;
+    case "domain":
+      upsert(p.domains,{id:slot,...textFields("name","vendor","fit","source"),...numFields("first","renew","transfer")});
+      message="Domain option saved.";
+      break;
+    case "requirement":
+      upsert(p.requirements,{id:slot,...textFields("name","group","phase","detail")});
+      message="Requirement saved.";
+      break;
+    case "cost": {
+      const amounts=numFields("first","renew");
+      if(value("kind")!=="Annual") amounts.renew=0;
+      upsert(p.expenses,{id:slot,...textFields("name","kind"),...amounts});
+      message="Cost item saved.";
+      break;
+    }
+    case "cost-remove":
+      p.expenses=p.expenses.filter(x=>x.id!==id);
+      message="Cost item removed.";
+      break;
+    case "risk": {
+      const risk=textFields("label","severity","response");
+      if(id==="") p.risks.push(risk);
+      else p.risks[Number(id)]=risk;
+      message="Risk saved.";
+      break;
+    }
+    case "risk-remove":
+      p.risks.splice(Number(id),1);
+      message="Risk removed.";
+      break;
+    case "fees":
+      Object.assign(p,numFields("tax","feeRate","onlineSales"));
+      message="Fee estimates updated.";
+      break;
+    case "quote": {
+      const updated=p.milestones.map((x,i)=>({name:value("milestone"+i),percent:qty(value("percent"+i),100)}));
+      const total=updated.reduce((sum,x)=>sum+x.percent,0);
+      if(Math.abs(total-100)>.000001){error("Milestone shares total "+number(total)+"%. Enter shares that total 100%.");return;}
+      Object.assign(p,textFields("quoteRef","validUntil","terms"),{milestones:updated});
+      message="Quotation saved.";
+      break;
+    }
+    case "decision": {
+      Object.assign(p,textFields("decisionReason","reviewTrigger"));
+      if(e.submitter?.value==="record"){
+        const totalsNow=totals(p);
+        p.records.unshift({timestamp:new Date().toISOString(),host:host(p).name,domain:p.domainName||domain(p).name,stack:stack(p).short,reason:p.decisionReason,trigger:p.reviewTrigger,first:totalsNow.first,renew:totalsNow.renewal,key:fingerprint(p)});
+        message="Recommendation recorded.";
+      }else message="Recommendation notes saved.";
+      break;
+    }
+    case "project-new":
+    case "project-copy": {
+      const created=form.dataset.form==="project-copy"?{...clone(p),id:makeId(),name:value("name"),records:[]}:createPlan(value("name"));
+      created.quoteRef="CP-"+String(db.projects.length+1).padStart(3,"0");
+      db.projects.push(created);
+      db.active=created.id;
+      filterGeo="All routes";filterType="All types";
+      message="Project created.";
+      if(location.hash!=="#overview") go("overview");
+      break;
+    }
+    default: return;
+  }
+  if(editor.open) editor.close();
+  complete(message);
+});
+window.addEventListener("hashchange",render);
+window.addEventListener("resize",()=>{if(currentView==="overview") drawHero();});
+render();
+
+
+</script>
+</body>
+</html>
+
+
