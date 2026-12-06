@@ -41,19 +41,6 @@ const projects = {
     note:"Course project. The demo sign-in and posting features run in the browser.",
     link:"https://github.com/FahimAbid03/neighbournest",
     linkText:"View source on GitHub"
-  },
-  commerce: {
-    title:"CommercePlan",
-    kind:"Web tool · Prototype",
-    overview:"A planning tool for an e-commerce website, from initial hosting decisions to a client-ready cost estimate.",
-    features:[
-      "Compare hosting routes, domains, technology stacks, and renewal costs.",
-      "Define what the store needs at launch and what can wait.",
-      "Build a quotation and record why you chose a particular setup."
-    ],
-    note:"The demo starts with editable example prices. Projects are saved in your browser.",
-    link:"./commerceplan.html",
-    linkText:"Open CommercePlan demo"
   }
 };
 const modal = document.getElementById("case-study");
